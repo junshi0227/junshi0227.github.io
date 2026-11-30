@@ -48,7 +48,16 @@
     </main>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <dialog id="preview-dialog" class="preview-dialog"><div class="preview-top"><div><strong>文章预览</strong><small>当前编辑内容，本机预览</small></div><button id="close-preview" type="button" class="button subtle">关闭</button></div><iframe id="preview-frame" title="文章预览" sandbox=""></iframe></dialog>
+  <dialog id="preview-dialog" class="preview-dialog">
+    <div class="preview-top">
+      <div><strong>文章预览</strong><small>当前编辑内容，本机预览</small></div>
+      <div class="preview-actions">
+        <a id="preview-pdf" class="button subtle" target="_blank" rel="noopener" hidden>打开原版PDF ↗</a>
+        <button id="close-preview" type="button" class="button subtle">关闭</button>
+      </div>
+    </div>
+    <iframe id="preview-frame" title="文章预览" sandbox=""></iframe>
+  </dialog>
   <dialog id="confirm-dialog"><form method="dialog"><h2>继续编辑这篇文章？</h2><p>切换文章前，请先保存当前修改。</p><div class="dialog-actions"><button value="cancel" class="button subtle">返回</button><button value="discard" class="button primary">放弃未保存修改</button></div></form></dialog>
   <script src="/editor.bundle.js"></script>
   <script src="/vendor/i18n/zh-cn.js"></script>

@@ -59,13 +59,16 @@ test('bundled browser editor starts and loads the article list', async () => {
   dom.window.close();
 });
 
-test('Word import opens its formatted page and PDF link', async () => {
+test('Word preview replaces the editor preview and keeps the original PDF available', async t => {
   const dir = __dirname;
   const dom = new JSDOM(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), { url: 'http://127.0.0.1:4001/', runScripts: 'outside-only' });
+  t.after(() => dom.window.close());
   const { window } = dom;
   window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  window.HTMLDialogElement.prototype.close = function () { this.open = false; };
   class FakeEditor {
     setMarkdown() {}
+    getHTML() { return '<p>编写中的正文</p>'; }
     on() {}
   }
   window.toastui = { Editor: FakeEditor };
@@ -73,6 +76,11 @@ test('Word import opens its formatted page and PDF link', async () => {
   window.fetch = async url => ({ ok: true, json: async () => url === '/api/import-document' ? { post: imported } : { token: 'test', posts: [] } });
   window.eval(fs.readFileSync(path.join(dir, 'app.js'), 'utf8'));
   await new Promise(resolve => setTimeout(resolve, 0));
+  const preview = window.document.getElementById('preview');
+  const frame = window.document.getElementById('preview-frame');
+  preview.click();
+  assert.match(frame.getAttribute('srcdoc'), /编写中的正文/);
+  window.document.getElementById('close-preview').click();
   const file = new window.File(['sample'], 'sample.docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   const input = window.document.getElementById('word-file');
   input.onchange({ target: { files: [file], value: '' } });
@@ -80,8 +88,16 @@ test('Word import opens its formatted page and PDF link', async () => {
   assert.equal(window.document.getElementById('word-surface').hidden, false);
   assert.equal(window.document.getElementById('editor').hidden, true);
   assert.equal(window.document.getElementById('word-pdf').hidden, false);
-  window.document.getElementById('preview').click();
+  preview.click();
   assert.equal(window.document.getElementById('preview-dialog').open, true);
-  assert.ok(window.document.getElementById('preview-frame').src.endsWith('/word/word-test/index.html'));
-  dom.window.close();
+  assert.equal(frame.hasAttribute('srcdoc'), false, 'srcdoc overrides the imported document URL');
+  assert.ok(frame.src.endsWith('/word/word-test/index.html'));
+  const pdf = window.document.getElementById('preview-pdf');
+  assert.equal(pdf.hidden, false);
+  assert.ok(pdf.href.endsWith('/word/word-test/index.pdf'));
+  window.document.getElementById('close-preview').click();
+  await window.document.getElementById('new-post').onclick();
+  preview.click();
+  assert.match(frame.getAttribute('srcdoc'), /编写中的正文/);
+  assert.equal(pdf.hidden, true);
 });

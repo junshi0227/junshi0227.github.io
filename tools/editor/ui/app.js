@@ -166,17 +166,23 @@ $('cover-upload').onchange = async event => {
 };
 function escapeHTML(value) { return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 $('preview').onclick = () => {
+  const frame = $('preview-frame');
+  const pdf = $('preview-pdf');
+  pdf.hidden = !current?.wordPdfUrl;
+  if (current?.wordPdfUrl) pdf.href = current.wordPdfUrl;
+  else pdf.removeAttribute('href');
   if (current?.wordUrl) {
-    $('preview-frame').srcdoc = '';
-    $('preview-frame').src = current.wordUrl;
+    // Even an empty srcdoc takes precedence over the imported document URL.
+    frame.removeAttribute('srcdoc');
+    frame.src = current.wordUrl;
     $('preview-dialog').showModal();
     return;
   }
-  $('preview-frame').src = 'about:blank';
+  frame.removeAttribute('src');
   const title = escapeHTML($('title').value.trim() || '未命名文章');
   const date = escapeHTML($('date').value.slice(0, 10));
   const content = editor.getHTML();
-  $('preview-frame').srcdoc = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src http: https: data:; style-src 'unsafe-inline'"><style>body{max-width:760px;margin:58px auto;padding:0 30px;font:17px/1.85 system-ui,'Microsoft YaHei',sans-serif;color:#273d39}h1{font-size:36px;line-height:1.3;margin:0 0 12px}h2,h3{line-height:1.4;margin-top:1.7em}small{color:#8ca099}hr{border:0;border-top:1px solid #e2e8e3;margin:30px 0}img{max-width:100%;height:auto;border-radius:8px}pre{overflow:auto;background:#f3f5f3;padding:16px;border-radius:8px}blockquote{border-left:3px solid #2c6d60;padding-left:18px;color:#62736e}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce4df;padding:8px;text-align:left}a{color:#276d61}</style></head><body><h1>${title}</h1><small>${date}</small><hr>${content}</body></html>`;
+  frame.srcdoc = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src http: https: data:; style-src 'unsafe-inline'"><style>body{max-width:760px;margin:58px auto;padding:0 30px;font:17px/1.85 system-ui,'Microsoft YaHei',sans-serif;color:#273d39}h1{font-size:36px;line-height:1.3;margin:0 0 12px}h2,h3{line-height:1.4;margin-top:1.7em}small{color:#8ca099}hr{border:0;border-top:1px solid #e2e8e3;margin:30px 0}img{max-width:100%;height:auto;border-radius:8px}pre{overflow:auto;background:#f3f5f3;padding:16px;border-radius:8px}blockquote{border-left:3px solid #2c6d60;padding-left:18px;color:#62736e}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce4df;padding:8px;text-align:left}a{color:#276d61}</style></head><body><h1>${title}</h1><small>${date}</small><hr>${content}</body></html>`;
   $('preview-dialog').showModal();
 };
 $('close-preview').onclick = () => $('preview-dialog').close();
