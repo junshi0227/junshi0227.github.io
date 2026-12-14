@@ -35,9 +35,14 @@
           <div id="word-surface" class="word-surface" hidden><div class="word-mode-bar"><span>这篇文章保留导入文档的排版。修改正文请在原文件中调整后重新导入。<a id="word-pdf" target="_blank" rel="noopener" hidden>查看原版PDF</a></span><button id="reimport-word" class="button subtle" type="button">重新导入文档</button></div><iframe id="word-frame" title="导入的文档正文" sandbox="allow-same-origin"></iframe></div>
         </article>
         <details id="post-settings" class="settings">
-          <summary><span>文章设置</span><small>摘要、分类、标签、封面与发布日期</small></summary>
+          <summary><span>文章设置</span><small>摘要、项目展示、分类、标签、封面与发布日期</small></summary>
           <div class="settings-content">
             <label class="field full"><span>文章摘要 <em>显示在文章列表</em></span><textarea id="description" rows="2" placeholder="用一两句话介绍文章内容"></textarea></label>
+            <div class="form-grid">
+              <label class="field"><span>项目名称 <em>填写后展示在项目页</em></span><input id="project" type="text" placeholder="普通文章留空"></label>
+              <label class="field"><span>主题 <em>用于首页和项目页</em></span><input id="topic" type="text" placeholder="如模拟电路"></label>
+            </div>
+            <label class="field"><span>个人分工与成果 <em>显示在项目页和文章标题下方</em></span><input id="role" type="text" placeholder="如硬件设计与调试 · 团队三等奖"></label>
             <div class="form-grid"><label class="field"><span>分类 <em>多个用逗号分隔</em></span><input id="categories" type="text" placeholder="项目记录"></label><label class="field"><span>标签 <em>多个用逗号分隔</em></span><input id="tags" type="text" placeholder="GNSS, 数据分析"></label></div>
             <div class="form-grid"><label class="field"><span>文章链接（英文）</span><input id="slug" type="text" placeholder="my-new-post" pattern="[a-zA-Z0-9-]+"></label><label class="field"><span>文章日期</span><input id="date" type="datetime-local"></label></div>
             <div class="cover-row"><div><strong>封面图片</strong><p>显示在首页文章卡片。</p></div><div class="cover-tools"><img id="cover-image" hidden alt="封面预览"><input id="thumbnail" type="text" placeholder="/images/..."><label class="upload-button">上传封面<input id="cover-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></div></div>

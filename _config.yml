@@ -1,6 +1,6 @@
 title: Junshi Blog
-subtitle: 科研、项目与学习笔记
-description: 记录研究过程、工程实践与持续学习。
+subtitle: 卫星授时、信号处理与嵌入式实践
+description: 君军均俊钧的技术博客。从GNSS授时到模拟电路，记录我如何测量信号、处理数据和检验模型。
 keywords: GNSS,PPP,信号处理,嵌入式,学习笔记
 author: 君军均俊钧
 language: zh-CN
@@ -16,6 +16,8 @@ category_dir: categories
 skip_render:
   - robots.txt
   - _redirects
+  - imports/**/*
+  - word/**/*
 new_post_name: :title.md
 default_layout: post
 render_drafts: false
@@ -54,4 +56,4 @@ mathjax:
   normal_width: 0.6
   append_css: true
   every_page: false
-theme: redefine
+theme: bluehour

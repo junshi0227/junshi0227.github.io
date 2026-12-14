@@ -3,7 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { spawn } = require('node:child_process');
-const matter = require('gray-matter');
+const frontMatter = require('hexo-front-matter');
 const { convertWordDocument } = require('./word-import.cjs');
 const { extensionOf, validateSignature, convertEmbedded } = require('./document-import.cjs');
 
@@ -44,8 +44,19 @@ function dateString(value) {
 function pad(n) { return String(n).padStart(2, '0'); }
 function now() { return dateString(new Date()); }
 function labels(value) { return Array.isArray(value) ? value.map(String) : value ? [String(value)] : []; }
+function parseArticle(source) {
+  // Hexo treats a timestamp without a timezone as local wall time.
+  const { _content, ...data } = frontMatter.parse(source.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n'));
+  return { content: _content, data };
+}
 function summary(id, parsed) {
-  return { id, slug: id.split(':')[1], status: id.startsWith('draft:') ? 'draft' : 'post', title: String(parsed.data.title || '未命名文章'), date: dateString(parsed.data.date), description: String(parsed.data.description || ''), thumbnail: String(parsed.data.thumbnail || '') };
+  return {
+    id, slug: id.split(':')[1], status: id.startsWith('draft:') ? 'draft' : 'post',
+    title: String(parsed.data.title || '未命名文章'), date: dateString(parsed.data.date),
+    description: String(parsed.data.description || ''), thumbnail: String(parsed.data.thumbnail || ''),
+    project: String(parsed.data.project || ''), topic: String(parsed.data.topic || ''),
+    role: String(parsed.data.role || '')
+  };
 }
 async function list() {
   const found = [];
@@ -53,14 +64,14 @@ async function list() {
     await fs.mkdir(dir, { recursive: true });
     for (const name of await fs.readdir(dir)) {
       if (!/^[a-zA-Z0-9_-]+\.md$/.test(name)) continue;
-      const parsed = matter(await fs.readFile(path.join(dir, name), 'utf8'));
+      const parsed = parseArticle(await fs.readFile(path.join(dir, name), 'utf8'));
       found.push(summary(`${kind}:${name.slice(0, -3)}`, parsed));
     }
   }
   return found.sort((a, b) => b.date.localeCompare(a.date));
 }
 async function readPost(id) {
-  const parsed = matter(await fs.readFile(idPath(id), 'utf8'));
+  const parsed = parseArticle(await fs.readFile(idPath(id), 'utf8'));
   const wordUrl = parsed.content.match(/<iframe[^>]+src=["'](\/(?:word|imports)\/[a-z0-9-]+\/index\.html)["']/i)?.[1] || '';
   const wordPdfUrl = wordUrl && await fs.access(safeFile(path.join(root, 'source'), wordUrl.slice(1).replace(/index\.html$/, 'index.pdf'))).then(() => wordUrl.replace(/index\.html$/, 'index.pdf')).catch(() => '') || '';
   return { ...summary(id, parsed), updated: dateString(parsed.data.updated), categories: labels(parsed.data.categories), tags: labels(parsed.data.tags), mathjax: Boolean(parsed.data.mathjax), body: parsed.content.trimStart(), complex: /(?:\$\$|\\\(|\\\[|<script\b|<iframe\b|<table\b)/i.test(parsed.content), wordUrl, wordPdfUrl };
@@ -90,7 +101,7 @@ async function save(data) {
     try { await fs.access(destination); throw Error('该链接名称已存在，请换一个'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
   let metadata = {};
-  if (previous) metadata = matter(await fs.readFile(previous, 'utf8')).data;
+  if (previous) metadata = parseArticle(await fs.readFile(previous, 'utf8')).data;
   metadata.title = title;
   metadata.date = String(data.date || metadata.date && dateString(metadata.date) || now()).replace('T', ' ').slice(0, 19);
   metadata.updated = now();
@@ -98,8 +109,14 @@ async function save(data) {
   metadata.tags = labels(data.tags);
   metadata.description = String(data.description || '').trim();
   metadata.thumbnail = String(data.thumbnail || '').trim();
+  for (const field of ['project', 'topic', 'role']) {
+    if (typeof data[field] !== 'string') continue;
+    const value = data[field].trim();
+    if (value) metadata[field] = value;
+    else delete metadata[field];
+  }
   if (data.mathjax || metadata.mathjax) metadata.mathjax = true;
-  const content = matter.stringify('\n' + data.body.trim() + '\n', metadata);
+  const content = frontMatter.stringify({ ...metadata, _content: '\n' + data.body.trim() + '\n' }, { prefixSeparator: true });
   await fs.mkdir(path.dirname(destination), { recursive: true });
   await fs.writeFile(destination, content, 'utf8');
   touched.add(path.relative(root, destination).replaceAll('\\', '/'));
@@ -123,7 +140,8 @@ async function importDocument(bytes, filename, replaceId) {
   if (extension === '.md' || extension === '.markdown' || extension === '.txt') {
     if (existing) throw Error('重新导入时请选择Word、LaTeX、HTML或PDF等固定排版文档');
     const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-    const parsed = extension === '.txt' ? { content: text, data: {} } : matter(text);
+    const hasHeader = extension !== '.txt' && /^---\r?\n/.test(text);
+    const parsed = hasHeader ? parseArticle(text) : { content: text, data: {} };
     embedded = parsed.content;
     return save({ slug, title: String(parsed.data.title || title), date: now(), description: String(parsed.data.description || ''), categories: labels(parsed.data.categories), tags: labels(parsed.data.tags), thumbnail: '', mathjax: /\$\$|\\\[/.test(embedded), body: embedded, status: 'draft' });
   }

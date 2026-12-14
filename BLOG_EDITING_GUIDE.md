@@ -10,10 +10,10 @@
 | --- | --- |
 | 已有文章的标题、日期、分类、正文 | `source/_posts/对应文件名.md` |
 | 新增文章 | 在`source/_posts/`新建`.md`文件 |
-| 关于页、微信和B站联系卡片 | `source/about/index.md` |
-| 项目列表的文字与链接 | `source/projects/index.md` |
-| 首页代表项目卡片 | `scripts/home-sections.js` |
-| 首页标题、背景、导航、头像路径、社交图标 | `_config.redefine.yml` |
+| 关于页正文 | `source/about/index.md` |
+| 项目名称、分工、主题、封面 | 对应文章的`project`、`role`、`topic`、`thumbnail`字段 |
+| 首页与文章页面布局 | `themes/bluehour/layout/`下的模板 |
+| 首页标题、背景、导航、头像、微信和B站等联系方式 | `themes/bluehour/_config.yml` |
 | 站点名称、网址、文章链接格式 | `_config.yml` |
 | 图片素材 | `source/images/` |
 | 圆角、颜色、卡片排版等附加样式 | `source/css/custom.css` |
@@ -101,7 +101,7 @@ mathjax: false
 ## 总结与下一步
 ````
 
-文章开头的两条`---`之间是Front Matter，采用YAML格式；缩进要保留，冒号后留一个空格。`date`控制发表日期，`updated`可以在需要时手动填写更新时间。不要为了让文章排在首页前面而把日期改成不真实的时间。当前站点按`date`从新到旧排列，每页6篇。`<!-- more -->`之前是首页文章摘要。需要公式时把`mathjax`改为`true`；不需要时保持`false`。
+文章开头的两条`---`之间是Front Matter，采用YAML格式。保留缩进，冒号后留一个空格。`date`控制发表日期，`updated`可以在需要时填写更新时间。首页按`date`从新到旧排列，每页6篇。摘要优先使用`description`，留空时从`<!-- more -->`之前的正文截取。需要公式时把`mathjax`改为`true`。
 
 常用分类建议固定为`科研`、`项目记录`、`学习笔记`、`随笔`。标签写更具体的主题，例如`GNSS`、`51单片机`、`模拟电路`。文章的网址由文件名决定，例如`source/_posts/51-traffic-light-system.md`对应`/posts/51-traffic-light-system/`；改文件名会改变网址，旧链接可能失效。
 
@@ -123,7 +123,15 @@ mathjax: false
 
 ### 修改项目或首页
 
-普通新文章只需添加`source/_posts/`下的文件，首页“最近记录”、归档、分类和标签会自动更新。项目展示页是手工维护的；要新增项目卡片，请同时编辑`source/projects/index.md`。首页“研究与项目”代表卡片也由`scripts/home-sections.js`手工维护，只有希望它成为代表项目时才需要改这里。
+普通文章发布后自动出现在首页和归档中。首页优先显示`description`，留空时截取正文。需要同时在项目页展示时，在文章头部的两条`---`之间加入下面的字段。
+
+```yaml
+project: 周期信号测量分析装置
+topic: 模拟电路
+role: 硬件设计与调试 · 团队三等奖
+```
+
+项目页沿用文章的封面、日期和摘要。清空`project`即可将文章移出项目列表。
 
 ## 上线后的检查
 

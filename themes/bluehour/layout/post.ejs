@@ -1,0 +1,26 @@
+<% const outline = toc(page.content, {list_number:false,max_depth:3}); %>
+<article class="reading wide <%= outline?'':'no-toc' %>">
+  <header>
+    <div class="meta">
+      <% if (page.categories.length) { %><a href="<%= url_for(page.categories.first().path) %>"><%= page.categories.first().name %></a><% } %>
+      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date,'YYYY年M月D日') %></time>
+      <a class="by" href="/about/"><%= config.author %></a>
+    </div>
+    <h1><%= page.title %></h1>
+    <% if (page.role) { %><p class="role"><%= page.role %></p><% } %>
+  </header>
+  <% if (outline) { %><aside><details open><summary>文章目录</summary><%- outline %></details></aside><% } %>
+  <div class="text">
+    <div class="prose"><%- page.content %></div>
+    <div class="cloud">
+      <% page.tags.forEach(tag=>{ %><a href="<%= url_for(tag.path) %>">#<%= tag.name %></a><% }) %>
+    </div>
+    <p class="license">© <%= config.author %> · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+    <nav class="neighbors" aria-label="相邻文章">
+      <% for (const [item,label] of [[page.prev,'上一篇'],[page.next,'下一篇']]) { if(item) { %>
+      <a href="<%= url_for(item.path) %>"><small><%= label %></small><%= item.title %></a>
+      <% } } %>
+    </nav>
+  </div>
+</article>
+<dialog id="zoom"><form method="dialog"><button aria-label="关闭图片">×</button></form><img alt=""><p></p></dialog>

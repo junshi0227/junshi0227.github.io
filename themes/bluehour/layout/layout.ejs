@@ -1,0 +1,61 @@
+<%
+const home = is_home_first_page();
+const title = page.tag || page.category || page.title || (page.archive ? (page.year ? page.year + '年归档' : '文章归档') : '');
+const canonical = full_url_for(page.path || path).replace(/index\.html$/, '');
+%>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= title ? title + ' · ' : '' %><%= config.title %></title>
+  <link rel="canonical" href="<%= canonical %>">
+  <%- open_graph({title: title || config.title, url: canonical, description: page.description || config.description, image: page.thumbnail || theme.hero, twitter_card:'summary_large_image'}) %>
+  <link rel="icon" href="/images/favicon.svg">
+  <% if (home) { %><link rel="preload" as="image" href="<%= theme.hero %>"><% } %>
+  <script>try { if (localStorage.getItem('junshi-color') === 'dark') document.documentElement.dataset.mode='dark' } catch {}</script>
+  <link rel="stylesheet" href="/css/custom.css">
+  <script defer src="/js/site.js"></script>
+  <script defer src="/js/page-count.js"></script>
+</head>
+<body class="<%= home ? 'home' : 'inside' %>" id="top">
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="mast">
+    <div class="wide nav-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 42 34" aria-hidden="true"><path d="m1 28 13-18 5 7 7-12 15 23H1Z M9 27l7-9 3 4 8-11 10 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="10" cy="6" r="3.2" fill="#ecac64"/></svg>
+        <%= config.title %>
+      </a>
+      <nav id="primary" aria-label="主导航">
+        <% for (const [name, href] of Object.entries(theme.menu)) { %>
+          <a href="<%= href %>" <%- is_current(href) || (href === '/archives/' && is_current('/categories/')) ? 'aria-current="page"' : '' %>><%= name %></a>
+        <% } %>
+      </nav>
+      <div class="tools">
+        <button data-dialog="search" aria-label="搜索文章" title="搜索文章（/）"><svg viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.4"/><path d="m16 16 5 5"/></svg></button>
+        <button id="mode" aria-label="切换明暗模式" title="切换明暗模式">
+          <svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+        </button>
+        <button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="primary"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><%- body %></main>
+  <footer class="wide foot">
+    <span>© <%= date(Date.now(),'YYYY') %> <a href="/about/"><%= config.author %></a></span>
+    <nav aria-label="页脚"><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/about/#contact">联系我</a><a href="#top">回到顶部 ↑</a></nav>
+  </footer>
+  <button class="blog-page-count-button" hidden aria-label="返回顶部"><span class="blog-page-count">1/1</span></button>
+  <dialog id="search" aria-labelledby="search-title">
+    <form method="dialog"><h2 id="search-title">搜索文章</h2><button aria-label="关闭搜索">×</button></form>
+    <input id="query" type="search" placeholder="输入标题、关键词或标签" aria-label="关键词" autofocus>
+    <div id="matches" aria-live="polite"></div>
+  </dialog>
+  <dialog id="wechat-qr" aria-labelledby="wechat-title">
+    <form method="dialog"><h2 id="wechat-title">微信扫码添加</h2><button aria-label="关闭二维码">×</button></form>
+    <a class="qr" href="<%= theme.wechat %>" target="_blank" rel="noopener"><img loading="lazy" src="<%= theme.wechat %>" alt="打开微信二维码原图"></a>
+    <p><%= config.author %></p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<% const posts = page.posts.toArray(); %>
+<% if (is_home_first_page()) { %>
+  <section class="sky">
+    <img class="mountain" src="<%= theme.hero %>" alt="" fetchpriority="high">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="intro">
+      <% const [name, ...motto] = theme.headline.split('·'); %>
+      <h1><%= name %><% if (motto.length) { %><span>·</span><em><%= motto.join('·') %></em><% } %></h1>
+      <p><%= config.subtitle %></p>
+    </div>
+    <div class="wide horizon">
+      <a href="#latest-posts"><svg viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></svg>往下阅读</a>
+      <%- partial('_social') %>
+    </div>
+  </section>
+<% } %>
+<section class="wide journal" id="latest-posts">
+  <div class="section-head">
+    <h2><%= page.current===1?'最新文章':'往期文章' %></h2>
+    <a href="/archives/">全部归档 <span>↗</span></a>
+  </div>
+  <div class="feed">
+    <% posts.forEach((post, i) => { %>
+      <a class="story <%= i===0?'lead':'' %>" href="<%= url_for(post.path) %>">
+        <div class="cover"><img loading="<%= i<2?'eager':'lazy' %>" src="<%= post.thumbnail || '/images/forest-light.jpg' %>" alt=""></div>
+        <div class="story-text">
+          <div class="meta"><span><%= post.topic || post.categories.first()?.name || '随笔' %></span><time datetime="<%= date_xml(post.date) %>"><%= date(post.date,'YYYY.MM.DD') %></time></div>
+          <h3><%= post.title %></h3>
+          <p><%= post.description || truncate(strip_html(post.excerpt || post.content), {length:90}) %></p>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+  <%- partial('_pages') %>
+</section>

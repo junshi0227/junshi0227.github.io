@@ -1,0 +1,34 @@
+<% if (page.template==='tags'||page.template==='categories') { %>
+  <%- partial('_directory') %>
+<% } else if (page.template==='projects') { %>
+  <section class="wide collection">
+    <h1><%= page.title %></h1>
+    <div class="projects">
+      <% for (const post of site.posts.sort('-date').toArray().filter(p=>p.project)) { %>
+        <a href="<%= url_for(post.path) %>" class="project">
+          <div class="cover"><img src="<%= post.thumbnail || '/images/forest-light.jpg' %>" alt=""></div>
+          <div>
+            <div class="meta"><span><%= post.topic || post.categories.first()?.name || '项目' %></span><time><%= date(post.date,'YYYY.MM') %></time></div>
+            <h2><%= post.project %> <span>↗</span></h2>
+            <p><%= post.description %></p>
+            <% if (post.role) { %><strong><%= post.role %></strong><% } %>
+          </div>
+        </a>
+      <% } %>
+    </div>
+  </section>
+<% } else if (page.template==='about') { %>
+  <section class="about wide">
+    <aside>
+      <img src="<%= theme.avatar %>" alt="<%= config.author %>的星空头像">
+      <h1><%= config.author %></h1>
+      <p lang="en"><%= theme.quote %></p>
+    </aside>
+    <div class="prose"><%- page.content %>
+      <h2 id="contact">联系方式</h2>
+      <div id="wechat"><%- partial('_social') %></div>
+    </div>
+  </section>
+<% } else { %>
+  <section class="wide collection prose"><h1><%= page.title %></h1><%- page.content %></section>
+<% } %>

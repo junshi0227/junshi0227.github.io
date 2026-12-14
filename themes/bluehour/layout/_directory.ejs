@@ -1,0 +1,28 @@
+<%
+ const tags = page.template==='tags';
+ const cats = page.template==='categories';
+ const active = tags || page.tag ? '/tags/' : cats || page.category ? '/categories/' : '/archives/';
+ const folders = {'/archives/':'按时间','/categories/':'按分类','/tags/':'按标签'};
+%>
+<section class="wide collection directory">
+  <h1><%= page.tag || page.category || (page.year ? page.year+'年归档' : page.title || '文章归档') %></h1>
+  <nav class="sort" aria-label="归档视图">
+    <% for (const [href,label] of Object.entries(folders)) { %>
+      <a href="<%= href %>" <%- active===href?'aria-current="page"':'' %>><%= label %></a>
+    <% } %>
+  </nav>
+  <% if (tags || cats) { %>
+    <div class="cloud">
+      <% (tags ? site.tags : site.categories).sort('name').forEach(item => { if(item.length) { %>
+        <a href="<%= url_for(item.path) %>"><%= item.name %> <small><%= item.length %></small></a>
+      <% } }) %>
+    </div>
+  <% } else { %>
+    <% let year; page.posts.forEach(post=>{ const y=date(post.date,'YYYY'); if (y!==year) { year=y; %>
+      <h2><%= y %></h2>
+    <% } %>
+    <a class="entry" href="<%= url_for(post.path) %>"><time><%= date(post.date,'MM.DD') %></time><strong><%= post.title %></strong><span>↗</span></a>
+    <% }) %>
+    <%- partial('_pages') %>
+  <% } %>
+</section>

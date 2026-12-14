@@ -17,6 +17,7 @@
       : Math.min(total, Math.floor(scrollTop / viewport) + 1);
 
     pageCount.textContent = `${current}/${total}`;
+    pageButton.hidden = total === 1 || scrollTop < 100;
     pageButton.setAttribute('aria-label', `第${current}页，共${total}页，点击返回顶部`);
   }
 
@@ -24,16 +25,10 @@
     if (!pendingFrame) pendingFrame = window.requestAnimationFrame(update);
   }
 
-  pageButton.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      pageButton.click();
-    }
-  });
+  pageButton.addEventListener('click', () => window.scrollTo({ top: 0 }));
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   window.addEventListener('load', schedule);
-  document.addEventListener('redefine:page:refresh', schedule);
   if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
   schedule();
 })();

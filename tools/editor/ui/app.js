@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const fields = ['title', 'slug', 'date', 'description', 'categories', 'tags', 'thumbnail'];
+const fields = ['title', 'slug', 'date', 'description', 'categories', 'tags', 'thumbnail', 'project', 'topic', 'role'];
 let token = '';
 let posts = [];
 let current = null;
@@ -83,6 +83,9 @@ function fill(post) {
   $('date').value = post?.date ? post.date.slice(0, 16).replace(' ', 'T') : formatLocal();
   $('paper-date').textContent = $('date').value.slice(0, 10);
   $('description').value = post?.description || '';
+  $('project').value = post?.project || '';
+  $('topic').value = post?.topic || '';
+  $('role').value = post?.role || '';
   $('categories').value = (post?.categories || []).join('，');
   $('tags').value = (post?.tags || []).join('，');
   $('thumbnail').value = post?.thumbnail || '';
@@ -116,7 +119,15 @@ async function openPost(id) {
 }
 async function refreshList() { posts = (await api('/api/init')).posts; renderList(); }
 function collect(status) {
-  return { id: current?.id || null, slug: $('slug').value.trim(), title: $('title').value.trim(), date: $('date').value.replace('T', ' ') + ':00', description: $('description').value.trim(), categories: splitLabels($('categories').value), tags: splitLabels($('tags').value), thumbnail: $('thumbnail').value.trim(), mathjax: current?.mathjax || false, body: bodyDirty ? editor.getMarkdown() : originalBody, status };
+  const minute = $('date').value.replace('T', ' ');
+  const date = minute === current?.date?.slice(0, 16) ? current.date : (minute ? minute + ':00' : '');
+  return {
+    id: current?.id || null, slug: $('slug').value.trim(), title: $('title').value.trim(), date,
+    description: $('description').value.trim(), thumbnail: $('thumbnail').value.trim(),
+    project: $('project').value.trim(), topic: $('topic').value.trim(), role: $('role').value.trim(),
+    categories: splitLabels($('categories').value), tags: splitLabels($('tags').value),
+    mathjax: current?.mathjax || false, body: bodyDirty && !current?.wordUrl ? editor.getMarkdown() : originalBody, status
+  };
 }
 async function perform(label, work) {
   if (working) return;

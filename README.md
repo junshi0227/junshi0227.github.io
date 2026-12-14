@@ -2,9 +2,9 @@
 
 第一次自己维护博客，可先看[文章编辑与上线指南](BLOG_EDITING_GUIDE.md)；想系统补充内容，可按[博客内容充实清单](BLOG_CONTENT_CHECKLIST.md)逐项推进。
 
-这是按提供的执行说明搭建的Hexo静态博客，使用Redefine主题、Markdown文章、分类、标签、归档、站内搜索、代码高亮和按文章启用的数学公式。本站使用GitHub Pages从仓库自动构建。第一阶段不需要服务器或数据库。
+本站使用Hexo和仓库内的Blue Hour主题，由GitHub Pages自动构建。写文章可以使用[本机写作台](VISUAL_EDITOR_GUIDE.md)，也可以直接编辑Markdown。
 
-首页采用蓝调雪山横幅、居中标题和半透明导航；横幅配置在`_config.redefine.yml`。横幅下保留研究笔记式的项目摘要与文章列表，相关样式在`source/css/custom.css`，内容结构在`scripts/home-sections.js`。
+首页按日期列出文章。项目页从文章的`project`、`role`和`topic`字段生成。全文搜索支持标题、正文、分类和标签。
 
 > **内容状态**：目前公开GNSS授时、电赛G题、51单片机交通灯和2025年数模B题四篇实际经历文章；排版示例文章已移除。具体待办见[博客内容充实清单](BLOG_CONTENT_CHECKLIST.md)。
 
@@ -13,9 +13,9 @@
 | 路径 | 用途 |
 | --- | --- |
 | `_config.yml` | Hexo站点配置 |
-| `_config.redefine.yml` | Redefine主题配置 |
+| `themes/bluehour/_config.yml` | 首页、导航、头像和社交链接 |
 | `scaffolds/post.md` | 新文章模板 |
-| `scripts/home-sections.js` | 首页代表项目与文章分区 |
+| `themes/bluehour/layout/` | 各页面的EJS模板 |
 | `source/_posts/` | Markdown文章 |
 | `source/about/` | 关于与联系方式 |
 | `source/projects/` | 项目展示 |
@@ -67,13 +67,13 @@ mathjax: true
 
 ## 3. 修改页面
 
-- 首页横幅标题、副标题、背景和打字速度：`_config.redefine.yml`。`home_banner.style: fixed`让背景在滚动时保持固定，主题会在滚动后柔化背景；代表项目：`scripts/home-sections.js`。
-- 项目卡片、封面、技术栈与详情链接：`source/projects/index.md`。
-- 关于与联系方式：`source/about/index.md`。
-- 导航、头像、颜色、搜索：`_config.redefine.yml`。
-- 站点标题、作者、网址、文章链接：`_config.yml`。
+- 修改首页标题、背景、导航、头像和联系方式，编辑`themes/bluehour/_config.yml`。
+- 项目列表自动读取文章信息。页面标题和简介在`source/projects/index.md`。
+- 关于页正文在`source/about/index.md`。
+- 颜色和布局在`source/css/custom.css`，搜索和互动功能在`source/js/site.js`。
+- 站点标题、首页副标题、作者、网址和文章链接格式在`_config.yml`。
 
-新增普通文章无需修改页面代码。若新增项目卡片，需要同步修改项目页和首页代表项目区。
+填写文章的`project`字段即可将它加入项目页，具体写法见[编辑与上线指南](BLOG_EDITING_GUIDE.md)。
 
 ## 4. GitHub Pages发布
 
