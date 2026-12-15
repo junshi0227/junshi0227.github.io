@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="594" viewBox="0 0 880 594" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+<path d="M1 1L7 4L1 7Z" fill="#597fa3"/>
+</marker>
+</defs>
+<rect width="880" height="594" fill="#f2f6fa"/>
+<rect x="70" y="23" width="336" height="62" fill="#153d49" stroke="#153d49" stroke-width="1.5" rx="13"/>
+<text x="238" y="51" font-size="19" fill="#fff" text-anchor="middle" font-weight="600">按键启动</text>
+<text x="238" y="73" font-size="16" fill="#ade5db" text-anchor="middle" font-weight="500">双闪 3 次，进入主循环</text>
+<rect x="70" y="134" width="336" height="62" fill="#fff3df" stroke="#d9ae72" stroke-width="1.5" rx="8"/>
+<text x="238" y="162" font-size="19" fill="#95500d" text-anchor="middle" font-weight="600">检测到红牌？</text>
+<text x="238" y="184" font-size="16" fill="#80511f" text-anchor="middle" font-weight="500">TCS3472 · 归一化 RGB</text>
+<rect x="506" y="134" width="294" height="62" fill="#e1effc" stroke="#86acd2" stroke-width="1.5" rx="8"/>
+<text x="653" y="162" font-size="19" fill="#245b8e" text-anchor="middle" font-weight="600">停车并闪灯</text>
+<text x="653" y="184" font-size="16" fill="#284f76" text-anchor="middle" font-weight="500">持续采样，等待绿色信号</text>
+<path d="M238 85V131" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M406 165H503" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="456" y="153" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">是</text>
+<rect x="70" y="262" width="336" height="62" fill="#fff3df" stroke="#d9ae72" stroke-width="1.5" rx="8"/>
+<text x="238" y="290" font-size="19" fill="#95500d" text-anchor="middle" font-weight="600">前方有障碍物？</text>
+<text x="238" y="312" font-size="16" fill="#80511f" text-anchor="middle" font-weight="500">HC-SR04 · 排除无效读数</text>
+<path d="M238 196V259" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="220" y="232" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">否</text>
+<path d="M653 196V228H238" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="522" y="218" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">检测到绿牌</text>
+<rect x="506" y="262" width="294" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="653" y="290" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">继续循迹</text>
+<text x="653" y="312" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">修正航向，返回主循环</text>
+<path d="M406 293H503" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="456" y="282" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">否</text>
+<path d="M800 293H841V110H238V131" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="705" y="99" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">下一周期</text>
+<rect x="70" y="379" width="336" height="62" fill="#fff3df" stroke="#d9ae72" stroke-width="1.5" rx="8"/>
+<text x="238" y="407" font-size="19" fill="#95500d" text-anchor="middle" font-weight="600">是否首次遇障？</text>
+<text x="238" y="429" font-size="16" fill="#80511f" text-anchor="middle" font-weight="500">检查掉头标志位</text>
+<path d="M238 324V376" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="219" y="358" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">是</text>
+<rect x="506" y="379" width="294" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="653" y="407" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">再次遇障</text>
+<text x="653" y="429" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">停车等待 5 秒</text>
+<path d="M406 410H503" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="456" y="399" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">否</text>
+<rect x="70" y="496" width="336" height="62" fill="#e1effc" stroke="#86acd2" stroke-width="1.5" rx="8"/>
+<text x="238" y="524" font-size="19" fill="#245b8e" text-anchor="middle" font-weight="600">原地掉头 180°</text>
+<text x="238" y="546" font-size="16" fill="#284f76" text-anchor="middle" font-weight="500">停车双闪，按航向角控制转向</text>
+<path d="M238 441V493" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="219" y="478" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">是</text>
+<rect x="506" y="496" width="294" height="62" fill="#153d49" stroke="#153d49" stroke-width="1.5" rx="13"/>
+<text x="653" y="524" font-size="19" fill="#fff" text-anchor="middle" font-weight="600">沿原路返航</text>
+<text x="653" y="546" font-size="16" fill="#ade5db" text-anchor="middle" font-weight="500">更新掉头标志，重新循迹</text>
+<path d="M406 527H503" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M800 527H841V293" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" />
+<path d="M800 410H841" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" />
+</svg>

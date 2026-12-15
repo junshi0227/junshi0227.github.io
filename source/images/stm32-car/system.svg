@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="592" viewBox="0 0 880 592" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+<path d="M1 1L7 4L1 7Z" fill="#597fa3"/>
+</marker>
+</defs>
+<rect width="880" height="592" fill="#f2f6fa"/>
+<text x="33" y="44" font-size="19" fill="#496173" text-anchor="start" font-weight="600">传感器输入</text>
+<text x="446" y="44" font-size="19" fill="#496173" text-anchor="middle" font-weight="600">主控与调试</text>
+<text x="732" y="44" font-size="19" fill="#496173" text-anchor="middle" font-weight="600">供电与执行</text>
+<rect x="32" y="68" width="218" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="141" y="96" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">循迹探头</text>
+<text x="141" y="118" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">ADC / DMA</text>
+<path d="M250 99H324" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="32" y="148" width="218" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="141" y="176" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">姿态传感器</text>
+<text x="141" y="198" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">MPU6050 · I²C</text>
+<path d="M250 179H324" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="32" y="228" width="218" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="141" y="256" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">颜色传感器</text>
+<text x="141" y="278" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">TCS3472 · I²C</text>
+<path d="M250 259H324" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="32" y="308" width="218" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="141" y="336" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">超声波测距</text>
+<text x="141" y="358" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">HC-SR04 · 回波捕获</text>
+<path d="M250 339H324" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="32" y="388" width="218" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="141" y="416" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">轮速传感器</text>
+<text x="141" y="438" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">定时器输入捕获</text>
+<path d="M250 419H324" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="328" y="68" width="238" height="382" fill="#183859" stroke="#183859" stroke-width="1.5" rx="15"/>
+<text x="447" y="111" font-size="29" fill="#fff" text-anchor="middle" font-weight="700">STM32F103</text>
+<text x="447" y="143" font-size="16" fill="#c2defb" text-anchor="middle" font-weight="500">最小系统板 + 接口扩展板</text>
+<path d="M352 167H542" stroke="#4a7079" stroke-width="2" fill="none" stroke-linejoin="round" />
+<text x="447" y="208" font-size="19" fill="#ebf5ff" text-anchor="middle" font-weight="500">PID 差速循迹</text>
+<text x="447" y="257" font-size="19" fill="#ebf5ff" text-anchor="middle" font-weight="500">航向校准</text>
+<text x="447" y="306" font-size="19" fill="#ebf5ff" text-anchor="middle" font-weight="500">红绿牌识别</text>
+<text x="447" y="355" font-size="19" fill="#ebf5ff" text-anchor="middle" font-weight="500">测距与避障</text>
+<text x="447" y="404" font-size="19" fill="#ebf5ff" text-anchor="middle" font-weight="500">轮速反馈</text>
+<rect x="627" y="68" width="222" height="62" fill="#fff3df" stroke="#d9ae72" stroke-width="1.5" rx="8"/>
+<text x="738" y="106" font-size="19" fill="#95500d" text-anchor="middle" font-weight="600">锂电池电源扩展板</text>
+<path d="M627 99H570" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+<path d="M738 130V192" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+<text x="769" y="168" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">供电</text>
+<rect x="627" y="197" width="222" height="62" fill="#e1effc" stroke="#86acd2" stroke-width="1.5" rx="8"/>
+<text x="738" y="225" font-size="19" fill="#245b8e" text-anchor="middle" font-weight="600">TB6612</text>
+<text x="738" y="247" font-size="16" fill="#284f76" text-anchor="middle" font-weight="500">电机驱动</text>
+<path d="M566 228H624" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="596" y="215" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">PWM</text>
+<rect x="627" y="334" width="222" height="62" fill="#e1effc" stroke="#86acd2" stroke-width="1.5" rx="8"/>
+<text x="738" y="362" font-size="19" fill="#245b8e" text-anchor="middle" font-weight="600">四驱底盘</text>
+<text x="738" y="384" font-size="16" fill="#284f76" text-anchor="middle" font-weight="500">左右两侧电机</text>
+<path d="M738 259V331" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="784" y="301" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">驱动输出</text>
+<rect x="32" y="502" width="218" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="141" y="530" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">调试器</text>
+<text x="141" y="552" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">SWD / JTAG</text>
+<rect x="627" y="502" width="222" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="738" y="530" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">PC 串口助手</text>
+<text x="738" y="552" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">USART</text>
+<path d="M250 533H385V454" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M508 450V533H623" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="316" y="519" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">程序下载</text>
+<text x="567" y="519" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">数据输出</text>
+</svg>

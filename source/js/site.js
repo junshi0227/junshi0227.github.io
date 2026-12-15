@@ -128,7 +128,7 @@ if (outline) {
 const zoom = document.getElementById('zoom');
 if (zoom) {
   for (const img of document.querySelectorAll('.prose img')) {
-    if (img.closest('a')) continue;
+    if (img.closest('a,button')) continue;
     const trigger = document.createElement('button');
     trigger.className='enlarge';
     trigger.ariaLabel='放大图片 ' + img.alt;

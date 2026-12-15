@@ -15,6 +15,10 @@ const canonical = full_url_for(page.path || path).replace(/index\.html$/, '');
   <% if (home) { %><link rel="preload" as="image" href="<%= theme.hero %>"><% } %>
   <script>try { if (localStorage.getItem('junshi-color') === 'dark') document.documentElement.dataset.mode='dark' } catch {}</script>
   <link rel="stylesheet" href="/css/custom.css">
+  <% if (page.layout === 'stm32-car') { %>
+    <link rel="stylesheet" href="/css/stm32-car.css">
+    <script defer src="/js/stm32-car.js"></script>
+  <% } %>
   <script defer src="/js/site.js"></script>
   <script defer src="/js/page-count.js"></script>
 </head>

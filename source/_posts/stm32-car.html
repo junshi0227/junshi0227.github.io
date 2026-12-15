@@ -15,8 +15,134 @@ tags:
 description: 八字赛道的两段圆弧之间没有黑线。探头读不到线时，该纠偏还是继续向前开？我把小车跑过的三条路线画了出来，可以切换着看。
 thumbnail: /images/stm32-car.svg
 ---
-<p>2025年秋季，我在《单片机基础》课上给四驱小车“自然选择号”焊接核心板排针、连接外设、编写控制程序并上车调参。普通、高级、特级三项实车考核均获满分，课程总评100分。</p>
-<p>STM32F103通过ADC和DMA采集两路循迹信号，用PID调整左右轮的速度差，通过PWM控制TB6612。普通赛道用TCS3472识别红绿牌，遇障掉头返航。</p>
-<p>高级赛道有八字、圆圈和无迹三种路线。我用状态机处理断线判断、MPU6050航向校准和重新寻线，连续完成3圈八字后停车。</p>
-<p>我用STM32CubeMX配置外设，在CLion里开发固件，通过UART串口定位到MPU6050反复初始化导致的主循环阻塞。HC-SR04超声波测距在5个静态测点上的平均绝对误差为0.182cm。</p>
-<p>2026年秋季，我担任课程助教，用Keil MDK指导学生调试小车，批改了34份实验报告。</p>
+<div class="car-banner">
+  <div class="car-term"><span>2025年秋 · 课程设计</span><span>2026年秋 · 课程助教</span></div>
+  <dl><div><dt>课程总评</dt><dd>100<small>分</small></dd></div><div><dt>实车考核满分</dt><dd>3<small>项</small></dd></div><div><dt>批改实验报告</dt><dd>34<small>份</small></dd></div></dl>
+</div>
+<p class="car-lead">八字赛道最难的地方，是两段圆弧之间没有黑线。车头的探头突然看不见黑线时，小车该回头找线，还是继续往前开？</p>
+<p>这是我在《单片机基础》课上做的四驱小车，我给它起名叫“自然选择号”。从焊核心板排针、接外设，到写控制程序、逐个测试模块，最后把车放到赛道上调参数，这些我都自己动手做了一遍。跑八字时，我把循迹和穿过空白区分开处理。</p>
+<section class="car-section"><h2 id="scores">三项实车考核</h2>
+<table>
+<thead>
+<tr>
+<th>考核</th>
+<th>实车完成的任务</th>
+<th>成绩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通</td>
+<td>沿黑线行驶，识别红牌停车、绿牌放行，遇障碍掉头并沿原路返回起点</td>
+<td>满分</td>
+</tr>
+<tr>
+<td>高级</td>
+<td>无引导线直行、圆圈行驶、八字行驶，连续跑完3圈八字后停车</td>
+<td>满分</td>
+</tr>
+<tr>
+<td>特级</td>
+<td>曲线行驶、避障转弯、直角转弯、上下坡，最后驶入车位，四轮均未越界</td>
+<td>满分</td>
+</tr>
+</tbody></table>
+</section><section class="car-section"><h2 id="system">整车架构与信号传递</h2>
+<p>我用STM32F103控制四驱底盘。以过弯为例，车头探头先读出黑线位置，主控根据偏差计算左右轮的速度差，TB6612再驱动电机完成转向。调试时，我可以在串口上观察传感器读数，再对照车轮的实际动作。</p>
+<figure class="chart" data-title="整车系统框图">
+<div class="figHead"><b><span class="tag">FIG. 01</span>整车系统框图</b>
+<div class="chart-tools"><button class="source">查看报告原图1</button><button>放大简图 ↗</button></div></div>
+<button class="diagram" aria-label="放大整车系统框图"><img width="880" height="592" alt="整车系统框图简图" src="/images/stm32-car/system.svg"></button>
+<a class="original" hidden href="/images/stm32-car/system-report.png">报告原图</a>
+<figcaption>五类传感器信号汇入STM32F103，主控通过PWM控制电机驱动。虚线表示供电。</figcaption></figure>
+</section><section class="car-section"><h2 id="ordinary">普通赛道上的停车与返航</h2>
+<p>同样是停车，红牌和障碍物触发的后续动作不同。遇到红牌，小车要等到绿牌出现才能继续。遇到障碍物，小车要记住自己是否已经掉过头，避免在返程中再次执行相同的动作。</p>
+<figure class="chart" data-title="普通考核程序流程图">
+<div class="figHead"><b><span class="tag">FIG. 02</span>普通考核程序流程图</b>
+<div class="chart-tools"><button class="source">查看报告原图5</button><button>放大简图 ↗</button></div></div>
+<button class="diagram" aria-label="放大普通考核程序流程图"><img width="880" height="594" alt="普通考核程序流程图简图" src="/images/stm32-car/standard.svg"></button>
+<a class="original" hidden href="/images/stm32-car/standard-report.png">报告原图</a>
+<figcaption>红牌停车后等待绿牌放行。超声波首次检测到近距离障碍物时，程序执行掉头并更新标志位。</figcaption></figure>
+<h3 id="color">红牌撤走后，为什么小车还要等？</h3>
+<p>停车以后，如果只判断“红色消失”，拿走红牌就可能让车提前出发。我通过I²C读取TCS3472的RGB数据并归一化。红色分量最大且超过120时，程序停车并进入等待状态。只有绿色分量超过130，程序才恢复行驶。这样，撤掉红牌和出示绿牌就有了不同的结果。</p>
+</section><section class="car-section"><h2 id="advanced">没有黑线时，小车怎样找到下一段圆弧？</h2>
+<p>圆圈和八字共用两段黑色圆弧，区别在于怎样从一段圆弧开到另一段。跑圆圈时，小车从A直行到B。跑八字时，它要从A斜穿到C，沿弧线到B，再斜穿到D，最后沿弧线回到A。</p>
+<figure class="demo" aria-label="高级赛道路线示意">
+<div class="head"><span>高级赛道 · 路线示意</span><div class="buttons" role="group" aria-label="选择行驶路线"><button type="button" aria-pressed="true">八字</button><button type="button" aria-pressed="false">圆圈</button><button type="button" aria-pressed="false">无迹</button></div></div>
+<svg viewBox="0 0 660 270" role="img" aria-label="两侧为黑线圆弧，中央为没有引导线的空白区，虚线表示穿越路径">
+<defs>
+<pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#45698e"/></pattern>
+<marker id="arrow" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto"><path d="M0 0L4 2.5L0 5Z" fill="#ffc482"/></marker>
+<marker id="dir" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0 0L3.2 2L0 4Z" fill="#a3d9ff"/></marker>
+</defs>
+<rect x="0" y="0" width="660" height="270" fill="url(#grid)"/>
+<g fill="none" stroke-width="7" stroke-linecap="round">
+<path stroke="#537471" d="M174 49a86 86 0 0 0 0 172 M486 49a86 86 0 0 1 0 172"/>
+<g id="arcs" stroke="#a3d9ff" marker-mid="url(#dir)"><path d="M174 221A86 86 0 0 1 88 135A86 86 0 0 1 174 49"/><path id="rightarc" d="M486 221A86 86 0 0 0 572 135A86 86 0 0 0 486 49"/></g>
+</g>
+<g id="go" fill="none" stroke="#ffc482" stroke-width="4.4" stroke-dasharray="10 8" marker-mid="url(#arrow)">
+<path id="first" d="M174 49L273 103.58L486 221"/><path id="second" d="M486 49L387 103.58L174 221"/>
+</g>
+<g fill="#112c4e" stroke="#edfff5" stroke-width="4"><circle cx="174" cy="49" r="9" fill="#ffc482"/><circle cx="486" cy="49" r="9"/><circle cx="486" cy="221" r="9"/><circle cx="174" cy="221" r="9"/></g>
+<g text-anchor="middle" font-family="Menlo,monospace" font-weight="600" font-size="28" fill="#f0fff7"><text x="174" y="30">A</text><text x="486" y="30">B</text><text x="486" y="259">C</text><text x="174" y="259">D</text></g>
+</svg>
+<div class="details"><output aria-live="polite">A → C → B → D → A</output><div class="legend"><span>黑线圆弧</span><span>无引导线</span></div></div>
+<figcaption>两次斜穿空白区，沿两侧圆弧反向绕行。考核要求连续完成3圈后停车。</figcaption>
+</figure>
+
+<p>我在<strong>STM32F103</strong>上用状态机管理各段任务，把循迹、判断弧线终点、校准航向和重新寻线拆成几个状态。每次切换都对应一个能在车上观测到的条件。</p>
+<ol>
+<li><strong>沿弧线行驶。</strong>通过ADC和DMA采集两路循迹探头的模拟信号，用PID调整左右轮的速度差，再通过PWM控制TB6612电机驱动模块。实车调参时，我重点观察车身在弯道上是否反复摆动。</li>
+<li><strong>确认黑线结束。</strong>进入循迹状态的前3秒先保持循迹，之后连续采样20次，统计其中未检测到黑线的次数，达到判定阈值才切换状态。这样，探头偶尔偏离黑线时，小车还有机会纠偏。</li>
+<li><strong>穿过空白区。</strong>根据MPU6050返回的航向角调整车头方向，再定速直行。探头重新检测到黑线后，程序切换回循迹状态，进入下一段圆弧。</li>
+</ol>
+<figure class="chart" data-title="高级考核程序流程图">
+<div class="figHead"><b><span class="tag">FIG. 03</span>高级考核程序流程图</b>
+<div class="chart-tools"><button class="source">查看报告原图6</button><button>放大简图 ↗</button></div></div>
+<button class="diagram" aria-label="放大高级考核程序流程图"><img width="880" height="594" alt="高级考核程序流程图简图" src="/images/stm32-car/advanced.svg"></button>
+<a class="original" hidden href="/images/stm32-car/advanced-report.png">报告原图</a>
+<figcaption>从左上方开始，沿箭头先向下、再向上读。两次循迹之间穿插航向校准和无引导线行驶。</figcaption></figure>
+<p>定角转向也需要给测量误差留出余量。一次测试中，参考角度为180°，MPU6050给出的航向角只有171.4°，相差8.6°。转向时，我把航向误差控制在约±10°的容许范围内，避免程序为了等一个恰好相等的读数而让小车转过头。</p>
+</section><section class="car-section"><h2 id="test">硬件装配与固件调试</h2>
+<p>我在2025年用<strong>STM32CubeMX</strong>配置外设，主要在<strong>CLion</strong>里开发固件，通过<strong>UART串口</strong>把传感器数据传到电脑上。联调前，我先分别测试循迹探头、姿态传感器和电机驱动，确认每个模块能正常工作，再接入整车控制程序。</p>
+<h3 id="assembly">焊接核心板排针</h3>
+<p>核心板的排针要同时满足两个条件，焊点可靠，整排引脚也要对准插座。我自己就焊偏过一次。要避免整排返工，可以先用插座辅助定位，点焊两端，确认两排针平行、板子能平整插合，再逐脚焊完。焊后检查连锡和虚焊，断电测通断，再上电做功能测试。</p>
+<h3 id="debug">模块单测正常，接入主循环却卡住了</h3>
+<p>联调时，我通过串口观察循迹探头的ADC电压和MPU6050的航向角，定位到一个执行顺序问题。程序在主循环中反复调用MPU6050的初始化函数，导致控制流程阻塞。</p>
+<p>我把MPU6050的初始化调用移到<code>main()</code>里的主循环之前，让它只执行一次。随后重新跑高级赛道，重点验证了断线判断、航向修正和再次捕获黑线这三个动作能否连续完成。</p>
+<h3 id="ranging">用刻度尺检查超声波读数</h3>
+<p>小车用定时器输入捕获测量HC-SR04的回波脉宽，并据此计算前方障碍物的距离。我选了5个距离点，用刻度尺做对照。</p>
+<table>
+<thead>
+<tr>
+<th>参考距离</th>
+<th>5cm</th>
+<th>10cm</th>
+<th>15cm</th>
+<th>20cm</th>
+<th>25cm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>实测值（cm）</td>
+<td>4.94</td>
+<td>9.96</td>
+<td>14.76</td>
+<td>19.86</td>
+<td>24.57</td>
+</tr>
+<tr>
+<td>绝对误差（cm）</td>
+<td>0.06</td>
+<td>0.04</td>
+<td>0.24</td>
+<td>0.14</td>
+<td>0.43</td>
+</tr>
+</tbody></table>
+<p>这5个测点的<strong>平均绝对误差为0.182cm</strong>，而且读数都比参考距离小。静态测距只是第一步，实车还要留意发出停车指令后，车轮又向前滚了多远。</p>
+</section><section class="car-section"><h2 id="ta">一年后，我用Keil带学生调试</h2>
+<p>2026年秋季，我担任《单片机基础》助教，使用<strong>Keil MDK</strong>指导实操，批改了<strong>34份实验报告</strong>。</p>
+<p>以小车跑偏为例，一种排查方法是先把车轮架空，沿车头横向移动黑线，在Keil的Watch窗口核对各路探头读数。接着在计算纠偏量后设断点，检查左右轮的目标输出。退出断点调试后，再分别驱动两侧车轮，看实际转向是否和程序一致。这样可以分清问题出在探头接线、程序判断，还是电机驱动。</p>
+<p>有一份学生报告记录了编码器读数丢失的问题。学生排查后发现扩展板插槽的焊点松了，造成接触不良，最后对松动处做了补焊。</p>
+<p>这也是我对硬件设计感兴趣的原因。下一版扩展板上，我想把编码器信号和电源测试点放在装车后也能用表笔触到的位置，给插座周围留出补焊空间。这样，在Keil里看到计数异常时，就能直接在板上验证信号有没有送到主控。</p>
+</section>

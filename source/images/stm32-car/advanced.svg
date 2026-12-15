@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="594" viewBox="0 0 880 594" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif">
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+<path d="M1 1L7 4L1 7Z" fill="#597fa3"/>
+</marker>
+</defs>
+<rect width="880" height="594" fill="#f2f6fa"/>
+<rect x="66" y="27" width="306" height="62" fill="#153d49" stroke="#153d49" stroke-width="1.5" rx="13"/>
+<text x="219" y="55" font-size="19" fill="#fff" text-anchor="middle" font-weight="600">起点定位</text>
+<text x="219" y="77" font-size="16" fill="#ade5db" text-anchor="middle" font-weight="500">检测黑线，记录初始航向</text>
+<rect x="66" y="138" width="306" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="219" y="166" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">第一段 PID 循迹</text>
+<text x="219" y="188" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">先行驶 3 秒，再连续采样 20 次</text>
+<rect x="66" y="249" width="306" height="62" fill="#fff3df" stroke="#d9ae72" stroke-width="1.5" rx="8"/>
+<text x="219" y="277" font-size="19" fill="#95500d" text-anchor="middle" font-weight="600">确认弧线结束？</text>
+<text x="219" y="299" font-size="16" fill="#80511f" text-anchor="middle" font-weight="500">统计低电压样本数</text>
+<rect x="66" y="360" width="306" height="62" fill="#e1effc" stroke="#86acd2" stroke-width="1.5" rx="8"/>
+<text x="219" y="388" font-size="19" fill="#245b8e" text-anchor="middle" font-weight="600">停车双闪并校准航向</text>
+<text x="219" y="410" font-size="16" fill="#284f76" text-anchor="middle" font-weight="500">向目标方向原地转动</text>
+<rect x="66" y="471" width="306" height="62" fill="#e1effc" stroke="#86acd2" stroke-width="1.5" rx="8"/>
+<text x="219" y="499" font-size="19" fill="#245b8e" text-anchor="middle" font-weight="600">定速穿过空白区</text>
+<text x="219" y="521" font-size="16" fill="#284f76" text-anchor="middle" font-weight="500">持续读取探头电压</text>
+<path d="M219 89v46" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M219 200v46" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M219 311v46" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M219 422v46" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M66 280H26V169H63" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="46" y="226" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">否</text>
+<text x="239" y="343" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">是</text>
+<rect x="506" y="471" width="306" height="62" fill="#fff3df" stroke="#d9ae72" stroke-width="1.5" rx="8"/>
+<text x="659" y="499" font-size="19" fill="#95500d" text-anchor="middle" font-weight="600">重新检测到黑线？</text>
+<text x="659" y="521" font-size="16" fill="#80511f" text-anchor="middle" font-weight="500">探头电压 ≥ 2.0 V</text>
+<path d="M372 502H503" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M659 533V567H219V537" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="440" y="559" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">否</text>
+<rect x="506" y="360" width="306" height="62" fill="#fff" stroke="#acc2da" stroke-width="1.5" rx="8"/>
+<text x="659" y="388" font-size="19" fill="#162943" text-anchor="middle" font-weight="600">第二段 PID 循迹</text>
+<text x="659" y="410" font-size="16" fill="#496173" text-anchor="middle" font-weight="500">停车双闪后，沿下一段弧线行驶</text>
+<rect x="506" y="249" width="306" height="62" fill="#fff3df" stroke="#d9ae72" stroke-width="1.5" rx="8"/>
+<text x="659" y="277" font-size="19" fill="#95500d" text-anchor="middle" font-weight="600">确认弧线结束？</text>
+<text x="659" y="299" font-size="16" fill="#80511f" text-anchor="middle" font-weight="500">再次统计 20 次采样结果</text>
+<rect x="506" y="138" width="306" height="62" fill="#e1effc" stroke="#86acd2" stroke-width="1.5" rx="8"/>
+<text x="659" y="166" font-size="19" fill="#245b8e" text-anchor="middle" font-weight="600">停车双闪并修正航向</text>
+<text x="659" y="188" font-size="16" fill="#284f76" text-anchor="middle" font-weight="500">对齐目标方向</text>
+<rect x="506" y="27" width="306" height="62" fill="#153d49" stroke="#153d49" stroke-width="1.5" rx="13"/>
+<text x="659" y="55" font-size="19" fill="#fff" text-anchor="middle" font-weight="600">本段任务完成</text>
+<text x="659" y="77" font-size="16" fill="#ade5db" text-anchor="middle" font-weight="500">Flag = 4</text>
+<path d="M659 471v-46" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M659 360v-46" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M659 249v-46" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M659 138v-46" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M812 280H852V391H815" stroke="#597fa3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="832" y="342" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">否</text>
+<text x="679" y="454" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">是</text>
+<text x="679" y="232" font-size="16" fill="#245b8e" text-anchor="middle" font-weight="600">是</text>
+</svg>

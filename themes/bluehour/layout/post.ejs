@@ -6,7 +6,8 @@
       <time datetime="<%= date_xml(page.date) %>"><%= date(page.date,'YYYY年M月D日') %></time>
       <a class="by" href="/about/"><%= config.author %></a>
     </div>
-    <h1><%= page.title %></h1>
+    <% const divider = page.title.indexOf('｜'); %>
+    <h1><% if (divider > 0) { %><%= page.title.slice(0,divider) %><span class="title-divider">｜</span><span class="title-subject"><%= page.title.slice(divider+1) %></span><% } else { %><%= page.title %><% } %></h1>
     <% if (page.role) { %><p class="role"><%= page.role %></p><% } %>
   </header>
   <% if (outline) { %><aside><details open><summary>文章目录</summary><%- outline %></details></aside><% } %>
