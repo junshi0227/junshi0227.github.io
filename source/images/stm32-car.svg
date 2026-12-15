@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 512 288">
+<defs><linearGradient id="sky" x2="1" y2=".25"><stop stop-color="#0c2839"/><stop offset="1" stop-color="#103844"/></linearGradient><pattern id="dot" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#75c4c0" opacity=".35"/></pattern></defs>
+<rect width="512" height="288" fill="url(#sky)"/>
+<rect width="512" height="288" fill="url(#dot)"/>
+<g transform="translate(104.8 25.56) scale(.84)"><svg width="360" height="282" viewBox="0 0 360 282" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="四驱小车俯视示意" role="img">
+<defs>
+<pattern id="tread" width="26" height="8" patternUnits="userSpaceOnUse"><path d="M0 1L13 6L26 1" stroke="#78b9be" stroke-width="1.3"/></pattern>
+<g id="wheel" stroke="#9cdbdc" stroke-width="1.4"><rect width="26" height="63" fill="url(#tread)" rx="6"/><path d="M5 1v61m16 0V1" opacity=".55"/></g>
+<g id="motor" stroke="#95c9d4"><path d="M0 12h11v-4h29v20H11v-4H0z" fill="#144654"/><path d="M16 8v20m4-20v20m7-14h9m-9 4h9m-9 4h9"/></g>
+<g id="pins" stroke="#a3e5cd" stroke-width="3" stroke-dasharray="2 4"><path d="M-17 0H18"/></g>
+</defs>
+
+<g transform="translate(174 144) rotate(22)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-27 -115Q0 -131 27 -115M-37 -124Q0 -147 37 -124M-47 -132Q0 -161 47 -132" stroke="#ffcf84" stroke-width="2"/>
+<path d="M-63 -85l17-14H46L63 -85V91l-16 14h-94L-63 91Z" fill="#174c59" stroke="#ace5d9" stroke-width="2"/>
+<g transform="translate(-94 -77)"><use href="#wheel"/><use href="#motor" x="27" y="13"/><use href="#wheel" y="109"/><use href="#motor" x="27" y="122"/></g>
+<g transform="translate(94 -77) scale(-1 1)"><use href="#wheel"/><use href="#motor" x="27" y="13"/><use href="#wheel" y="109"/><use href="#motor" x="27" y="122"/></g>
+<g stroke="#8cceca" stroke-width="1.4"><rect x="-31" y="-107" width="62" height="16" rx="3" fill="#0b3547"/><path d="M-23 -109v7h17v-7zm29 0v7h17v-7z" fill="#ffd291" stroke="#ffd291"/><path d="M-46 -72H46V-56H-46Z" fill="#0e3643"/><path d="M-37 -64h1m24 0h1m23 0h1m24 0h1" stroke="#8ee6bb" stroke-width="6"/>
+<rect x="-45" y="-36" width="90" height="77" rx="5" fill="#10615e"/><path d="M-28 -33v71m56 0v-71" stroke="#6da69e" stroke-width="4" stroke-dasharray="2 4"/>
+<rect x="-18" y="-16" width="36" height="36" rx="3" fill="#102c3b"/><use href="#pins" y="-19"/><use href="#pins" y="23"/><use href="#pins" transform="translate(21 2) rotate(90)"/><use href="#pins" transform="translate(-21 2) rotate(90)"/>
+<path d="M-37 -23v12h-7M37 29v-17h7M-16 -36v-8l-8-8v-4M16 -36v-8l8-8v-4M-16 41v6l-5 5v8M16 41v6l5 5v8" stroke="#8de5bc"/>
+<rect x="-41" y="60" width="82" height="28" rx="6" fill="#123944"/><path d="M-31 60v28m5 0V60m57 0v28M-20 74h6m28 0h9m-4-4v8" stroke="#f3c787"/>
+<circle cx="-52" cy="-80" r="3"/><circle cx="52" cy="-80" r="3"/><circle cx="-52" cy="84" r="3"/><circle cx="52" cy="84" r="3"/></g>
+</g>
+<path d="M175 146h74l24 26h79M193 69l-46-34H51" stroke="#80ccb9" stroke-width="1.1"/><circle cx="175" cy="146" r="3" fill="#a3e3ca"/><circle cx="193" cy="69" r="3" fill="#a3e3ca"/>
+<g font-family="Menlo,monospace" font-size="12" fill="#b2ece3"><text x="52" y="29">IR × 4</text><text x="284" y="166">STM32F103</text></g>
+</svg></g>
+</svg>
